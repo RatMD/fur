@@ -1,4 +1,5 @@
-# @rat.md/fur - Vue 3 Component Library
+@rat.md/fur - Vue 3 Component Library
+=====================================
 
 We use `@rat.md/fur` on [rat.md](https://rat.md), in our
 [VitePress theme](https://github.com/RatMD/vitepress-theme) and across other rat.md projects.
@@ -117,7 +118,7 @@ Run `npx playwright install chromium --only-shell` before the first browser test
 
 ## Copyright & License
 
-Published under the [MIT License](https://github.com/RatMD/fur/blob/HEAD/LICENSE.md).  
-Copyright © 2014–2026 rat.md (<info@rat.md>).
+Published under the [MIT License](https://github.com/RatMD/fur/blob/HEAD/LICENSE.md).  \
+Copyright © 2026 Sam <sam@rat.md> (https://rat.md)
 
 rat.md is an open-source initiative by pytesNET.
