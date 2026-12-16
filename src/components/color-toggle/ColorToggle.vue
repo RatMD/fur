@@ -26,7 +26,7 @@
                 cn(
                     'rat-color-toggle-thumb relative block w-4 h-4 rounded-full',
                     'bg-[color:var(--header-toggle-thumb,#e6eeeb)] text-[color:var(--header-toggle-icon,#202628)]',
-                    '[transition:transform_0.3s_cubic-bezier(0.45,0,0.55,1),background-color_0.2s,color_0.2s]',
+                    '[transition:translate_0.3s_cubic-bezier(0.45,0,0.55,1),background-color_0.2s,color_0.2s]',
                     '[&_svg]:absolute [&_svg]:inset-0.5',
                     '[&_svg]:[transition:opacity_0s_0.15s,transform_0.3s_cubic-bezier(0.45,0,0.55,1)]',
                     'motion-reduce:transition-none motion-reduce:[&_svg]:transition-none',
