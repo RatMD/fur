@@ -1,0 +1,38 @@
+@import 'tailwindcss/preflight.css';
+@import '../src/styles/tailwind.css';
+@source '../docs';
+
+body {
+    background: var(--surface);
+    color: var(--foreground);
+    font: 16px/1.6 var(--font-sans);
+}
+.docs-story {
+    background: var(--surface);
+    color: var(--foreground);
+}
+#storybook-root {
+    min-width: 0;
+}
+button,
+select {
+    cursor: pointer;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+body,
+.docs-story,
+.sbdocs-wrapper {
+    background: var(--surface) !important;
+    color: var(--foreground);
+}
+
+.rat-source-code .shiki .line span {
+    color: var(--shiki-light) !important;
+}
+.dark .rat-source-code:not([data-browser-scheme='light'] *) .shiki .line span,
+[data-browser-scheme='dark'] .rat-source-code .shiki .line span {
+    color: var(--shiki-dark) !important;
+}

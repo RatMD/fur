@@ -1,0 +1,144 @@
+@theme static {
+    --color-brand-rat-primary: #f9e520;
+    --color-brand-rat-primary-hover: color-mix(in srgb, var(--color-brand-rat-primary), white 18%);
+    --color-brand-rat-primary-active: color-mix(in srgb, var(--color-brand-rat-primary), black 14%);
+    --color-brand-rat-primary-disabled: color-mix(
+        in srgb,
+        var(--color-brand-rat-primary),
+        transparent 55%
+    );
+    --color-brand-rat-secondary: #53d7bd;
+    --color-brand-rat-secondary-hover: color-mix(
+        in srgb,
+        var(--color-brand-rat-secondary),
+        white 18%
+    );
+    --color-brand-rat-secondary-active: color-mix(
+        in srgb,
+        var(--color-brand-rat-secondary),
+        black 14%
+    );
+    --color-brand-rat-secondary-disabled: color-mix(
+        in srgb,
+        var(--color-brand-rat-secondary),
+        transparent 55%
+    );
+    --color-brand-rat-ink: #202628;
+    --color-brand-rat-ink-hover: color-mix(in srgb, var(--color-brand-rat-ink), white 18%);
+    --color-brand-rat-ink-active: color-mix(in srgb, var(--color-brand-rat-ink), black 14%);
+    --color-brand-rat-ink-disabled: color-mix(in srgb, var(--color-brand-rat-ink), transparent 55%);
+    --color-brand-pytes-primary: #b6ff43;
+    --color-brand-pytes-primary-hover: color-mix(
+        in srgb,
+        var(--color-brand-pytes-primary),
+        white 18%
+    );
+    --color-brand-pytes-primary-active: color-mix(
+        in srgb,
+        var(--color-brand-pytes-primary),
+        black 14%
+    );
+    --color-brand-pytes-primary-disabled: color-mix(
+        in srgb,
+        var(--color-brand-pytes-primary),
+        transparent 55%
+    );
+    --color-brand-pytes-secondary: #69dfd1;
+    --color-brand-pytes-secondary-hover: color-mix(
+        in srgb,
+        var(--color-brand-pytes-secondary),
+        white 18%
+    );
+    --color-brand-pytes-secondary-active: color-mix(
+        in srgb,
+        var(--color-brand-pytes-secondary),
+        black 14%
+    );
+    --color-brand-pytes-secondary-disabled: color-mix(
+        in srgb,
+        var(--color-brand-pytes-secondary),
+        transparent 55%
+    );
+    --color-brand-pytes-ink: #181d20;
+    --color-brand-pytes-ink-hover: color-mix(in srgb, var(--color-brand-pytes-ink), white 18%);
+    --color-brand-pytes-ink-active: color-mix(in srgb, var(--color-brand-pytes-ink), black 14%);
+    --color-brand-pytes-ink-disabled: color-mix(
+        in srgb,
+        var(--color-brand-pytes-ink),
+        transparent 55%
+    );
+    --color-success: #247c53;
+    --color-on-success: #fff;
+    --color-warning: #f5a444;
+    --color-on-warning: #202628;
+    --color-danger: #bb384c;
+    --color-on-danger: #fff;
+    --color-info: #276bb5;
+    --color-on-info: #fff;
+    --color-light: #f0f4f0;
+    --color-on-light: #202628;
+    --color-dark: #202628;
+    --color-on-dark: #fff;
+    --color-default: var(--color-light);
+    --color-on-default: var(--color-on-light);
+    --color-invert: var(--color-dark);
+    --color-on-invert: var(--color-on-dark);
+    --color-rat-yellow: var(--color-brand-rat-primary);
+    --color-rat-teal: var(--color-brand-rat-secondary);
+    --color-rat-ink: var(--color-brand-rat-ink);
+    --font-sans: 'Segoe UI', Arial, sans-serif;
+    --font-mono: 'Cascadia Code', Consolas, monospace;
+    --color-field-primary: var(--accent-readable);
+    --color-on-field-primary: #fff;
+    --color-primary: var(--color-rat-yellow);
+    --color-primary-hover: #fff35d;
+    --color-on-primary: var(--color-rat-ink);
+    --color-secondary: var(--color-rat-teal);
+    --color-secondary-hover: #83e7d2;
+    --color-on-secondary: var(--color-rat-ink);
+}
+
+:root {
+    --logo-rat-accent: #8a7100;
+    --logo-pytes-accent: #487612;
+    --card-shadow-blur: 2px;
+    --surface: #fff;
+    --surface-muted: #f0f4f0;
+    --foreground: #202628;
+    --foreground-muted: #53605b;
+    --border: #d6dfd8;
+    --primary-on-light: #786600;
+    --secondary-on-light: #08775b;
+    --accent-readable: var(--primary-on-light);
+    --content-width: 1320px;
+    --content-gutter: 40px;
+    --section-edge-height: 56px;
+    --section-edge-shape: polygon(0 80%, 77% 0, 100% 85%, 100% 100%, 0 100%);
+}
+.dark {
+    --accent-readable: var(--color-primary);
+    --color-default: var(--color-dark);
+    --color-on-default: var(--color-on-dark);
+    --color-invert: var(--color-light);
+    --color-on-invert: var(--color-on-light);
+}
+.dark {
+    --logo-rat-accent: var(--color-brand-rat-primary);
+    --logo-pytes-accent: var(--color-brand-pytes-primary);
+    --card-shadow-blur: 0px;
+    --surface: #101214;
+    --surface-muted: #1b1f22;
+    --foreground: #f2f5f2;
+    --foreground-muted: #bac6c0;
+    --border: #3b4848;
+}
+@media (max-width: 1150px) {
+    :root {
+        --content-gutter: 32px;
+    }
+}
+@media (max-width: 767px) {
+    :root {
+        --content-gutter: 20px;
+    }
+}

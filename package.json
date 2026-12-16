@@ -1,0 +1,90 @@
+{
+    "name": "@rat.md/fur",
+    "version": "0.1.0",
+    "homepage": "https://fur.rat.md",
+    "description": "Our official Vue3 component library, especially designed for our rat.md projects.",
+    "type": "module",
+    "license": "MIT",
+    "author": "Sam <sam@rat.md> (https://rat.md)",
+    "publishConfig": {
+        "access": "public"
+    },
+    "files": [
+        "dist",
+        "src/styles/tokens.css"
+    ],
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/RatMD/fur.git"
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/types/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/types/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./styles.css": "./dist/styles.css",
+        "./tokens.css": "./src/styles/tokens.css",
+        "./*": {
+            "types": "./dist/types/components/*/index.d.ts",
+            "import": "./dist/components/*.js"
+        }
+    },
+    "scripts": {
+        "dev": "npm run storybook:dev",
+        "build": "npm run typecheck && vite build && vue-tsc -p tsconfig.build.json",
+        "build:watch": "vite build --watch",
+        "storybook:dev": "storybook dev -p 6009",
+        "storybook:build": "storybook build",
+        "storybook:test": "vitest run --project=storybook",
+        "typecheck": "vue-tsc --noEmit",
+        "format": "prettier --check .",
+        "format:fix": "prettier --write .",
+        "lint": "eslint . --max-warnings 0",
+        "lint:fix": "eslint . --fix --max-warnings 0",
+        "test": "npm run build && npm run storybook:test && npm run storybook:build",
+        "prepack": "npm run build"
+    },
+    "dependencies": {
+        "class-variance-authority": "^0.7.1",
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.2"
+    },
+    "peerDependencies": {
+        "@tabler/icons-vue": "^3.55.0",
+        "vue": "^3.5.0"
+    },
+    "devDependencies": {
+        "@storybook/addon-a11y": "^10.6.9",
+        "@storybook/addon-docs": "^10.6.9",
+        "@storybook/addon-themes": "^10.6.9",
+        "@storybook/addon-vitest": "^10.6.9",
+        "@storybook/vue3-vite": "^10.6.9",
+        "@tabler/icons-vue": "^3.55.0",
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/node": "^24.0.0",
+        "@vitejs/plugin-vue": "^6.0.11",
+        "@vitest/browser-playwright": "^5.1.2",
+        "@vue/eslint-config-typescript": "^14.9.0",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "eslint-plugin-import-x": "^4.18.1",
+        "eslint-plugin-storybook": "^10.6.9",
+        "eslint-plugin-vue": "^10.13.0",
+        "jiti": "^2.7.0",
+        "playwright": "^1.65.2",
+        "prettier": "^3.10.1",
+        "shiki": "^4.6.0",
+        "storybook": "^10.6.9",
+        "tailwindcss": "^4.3.5",
+        "typescript": "^6.0.0",
+        "vite": "^8.4.1",
+        "vitest": "^5.1.2",
+        "vue": "^3.5.47",
+        "vue-tsc": "3.3.14"
+    }
+}

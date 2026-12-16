@@ -1,0 +1,10 @@
+export { default as Tabs } from './Tabs.vue';
+export type { TabsProps, TabsSlots, TabsEmits } from './Tabs.vue';
+export { default as TabsList } from './TabsList.vue';
+export type { TabsListProps, TabsListSlots } from './TabsList.vue';
+export { default as TabsTrigger } from './TabsTrigger.vue';
+export type { TabsTriggerProps, TabsTriggerSlots } from './TabsTrigger.vue';
+export { default as TabsActions } from './TabsActions.vue';
+export type { TabsActionsProps, TabsActionsSlots } from './TabsActions.vue';
+export { default as TabsContent } from './TabsContent.vue';
+export type { TabsContentProps, TabsContentSlots } from './TabsContent.vue';

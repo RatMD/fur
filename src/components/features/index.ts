@@ -1,0 +1,13 @@
+export { default as Features } from './Features.vue';
+export type { FeaturesProps, FeaturesSlots } from './Features.vue';
+export { default as Feature } from './Feature.vue';
+export type { FeatureProps, FeatureSlots } from './Feature.vue';
+export { default as FeatureIcon } from './FeatureIcon.vue';
+export type { FeatureIconProps, FeatureIconSlots } from './FeatureIcon.vue';
+export { default as FeatureContent } from './FeatureContent.vue';
+export type { FeatureContentProps, FeatureContentSlots } from './FeatureContent.vue';
+export { default as FeatureTitle } from './FeatureTitle.vue';
+export type { FeatureTitleProps, FeatureTitleSlots } from './FeatureTitle.vue';
+export { default as FeatureDescription } from './FeatureDescription.vue';
+export type { FeatureDescriptionProps, FeatureDescriptionSlots } from './FeatureDescription.vue';
+export type { FeatureLayout } from './types';
