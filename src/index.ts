@@ -17,6 +17,7 @@ export * from './components/navigation-menu';
 export * from './components/page-header';
 export * from './components/preview';
 export * from './components/radio-box';
+export * from './components/request-endpoint';
 export * from './components/scroll-area';
 export * from './components/section';
 export * from './components/select';

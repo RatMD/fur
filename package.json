@@ -46,7 +46,8 @@
         "format:fix": "prettier --write .",
         "lint": "eslint . --max-warnings 0",
         "lint:fix": "eslint . --fix --max-warnings 0",
-        "test": "npm run build && npm run storybook:test && npm run storybook:build",
+        "test:types": "tsc -p tests/consumer/tsconfig.json",
+        "test": "npm run build && npm run test:types && npm run storybook:test && npm run storybook:build",
         "prepack": "npm run build"
     },
     "dependencies": {

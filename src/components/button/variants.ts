@@ -1,3 +1,4 @@
+import type { Variant } from '../../colors';
 import type { ButtonVariant } from './types';
 import { cva } from 'class-variance-authority';
 import { clsx } from 'clsx';
@@ -42,7 +43,7 @@ const soft =
  * @param name
  * @returns The variant used for the palette lookup.
  */
-export function buttonColor(name: ButtonVariant) {
+export function buttonColor(name: ButtonVariant): Variant {
     return name === 'primary-light' ? 'primary' : name === 'secondary-light' ? 'secondary' : name;
 }
 
