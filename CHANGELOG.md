@@ -2,7 +2,7 @@
 =======================
 
 ## Version 0.1.1 (Alpha)
-- Info: Release-Release.
+- Info: Test-Release.
 
 ## Version 0.1.0 (Alpha)
 - Initial Release
