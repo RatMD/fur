@@ -1,6 +1,6 @@
 {
     "name": "@rat.md/fur",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "homepage": "https://fur.rat.md",
     "description": "Our official Vue3 component library, especially designed for our rat.md projects.",
     "type": "module",

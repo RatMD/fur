@@ -27,7 +27,9 @@ const meta: Meta<Args> = {
             {
                 id: 'docs',
                 label: 'Guides',
-                items: [{ label: 'rat.select', href: 'https://docs.rat.md/select/' }],
+                items: [
+                    { label: 'rat.select', href: 'https://docs.rat.md/select/', highlight: true },
+                ],
             },
             {
                 id: 'packages',
@@ -112,6 +114,17 @@ export const Website: Story = {
         await waitFor(() => expect(canvas.getByText('Custom select fields')).toBeVisible());
         await userEvent.keyboard('{Escape}');
         await expect(trigger).toHaveFocus();
+        await userEvent.click(canvas.getByRole('button', { name: 'Guides' }));
+        const link = await canvas.findByRole('link', { name: 'rat.select' });
+        const panel = link.closest('.rat-header-dropdown')!;
+        await expect(link).toHaveAttribute('data-highlight');
+        await waitFor(() => {
+            expect(getComputedStyle(link).backgroundColor).toBe('rgb(233, 238, 235)');
+            expect(getComputedStyle(panel, '::before').backgroundColor).toBe(
+                getComputedStyle(link).backgroundColor,
+            );
+        });
+        await userEvent.keyboard('{Escape}');
     },
 };
 

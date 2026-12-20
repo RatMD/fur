@@ -7,6 +7,7 @@
             v-for="item in items"
             :key="item.href"
             :href="item.href"
+            :data-highlight="item.highlight || item.muted || undefined"
             :aria-current="item.current ? 'page' : undefined"
             :class="
                 cn(
@@ -18,7 +19,7 @@
                     'motion-reduce:[&_>_span]:transition-none',
                     'motion-reduce:[&_>_small]:transition-none',
                     { 'is-muted': item.muted },
-                    item.muted && 'bg-[#e9eeeb]',
+                    (item.highlight || item.muted) && dropdownHighlightClass,
                 )
             "
             @click="emit('select')">
@@ -41,7 +42,7 @@ export type SubMenuEmits = { select: [] };
 
 <script lang="ts" setup>
 import { cn } from '../../support/classNames';
-import { dropdownLinkClasses } from '../navigation-menu/context';
+import { dropdownHighlightClass, dropdownLinkClasses } from '../navigation-menu/context';
 
 defineProps<SubMenuProps>();
 const emit = defineEmits<SubMenuEmits>();

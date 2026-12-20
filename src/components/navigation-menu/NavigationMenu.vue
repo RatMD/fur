@@ -3,7 +3,7 @@
         :class="
             cn(
                 'rat-header-menu flex items-center gap-0.5',
-                '[&:has(.rat-header-menu-item:hover)_>_.rat-header-menu-item:not(:hover)_>_.rat-nav-trigger]:opacity-48',
+                '[&:has(>_.rat-header-menu-item_>_.rat-nav-trigger:hover)_>_.rat-header-menu-item_>_.rat-nav-trigger:not(:hover)]:opacity-48',
                 'max-[1051px]:[&_.rat-project-menu]:static max-[1051px]:[&_.rat-project-menu]:py-3',
                 'max-[1051px]:[&_.rat-project-menu]:px-0 max-[1051px]:[&_.rat-project-menu]:bg-white',
                 'max-[1051px]:[&_.rat-project-menu::after]:hidden',

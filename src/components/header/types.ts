@@ -14,6 +14,7 @@ export interface HeaderLink {
     description?: string;
     icon?: Component;
     muted?: boolean;
+    highlight?: boolean;
     current?: boolean;
     hoverColour?: string;
 }

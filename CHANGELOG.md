@@ -1,6 +1,11 @@
 @rat.md/fur / Changelog
 =======================
 
+## Version 0.2.1 (Beta)
+- Add: Set `highlight` on NavigationMenuLink or a dropdown item to tint its background. Customise the tint with `--header-highlight-surface`.
+- Fix: Match the dropdown arrow to the first highlighted link, including hover, keyboard focus and current page states.
+- Fix: Dim sibling links only while the pointer is over a top-level trigger or link. Moving into a dropdown or mega menu restores full opacity.
+
 ## Version 0.2.0 (Beta)
 - Add: Provide a native Accordion with optional descriptions and grouped items.
 - Add: Compose single or multiple accordions with keyboard navigation and plain or grey panels.

@@ -23,6 +23,8 @@ export function useItem() {
     return item;
 }
 
+export const dropdownHighlightClass = 'bg-[color:var(--header-highlight-surface,#e9eeeb)]';
+
 export const dropdownLinkClasses = [
     'bg-white text-inherit no-underline text-[14px] font-semibold leading-[20px]',
     'transition-[background-color,color] duration-280 motion-reduce:transition-none',
