@@ -2,45 +2,33 @@
 =======================
 
 ## Version 0.2.0 (Beta)
+- Add: Provide a native Accordion with optional descriptions and grouped items.
+- Add: Compose single or multiple accordions with keyboard navigation and plain or grey panels.
+- Add: Animate accordion height and swap icons halfway through a 180° rotation. Respect reduced motion.
 - Add: Expose Floating, FloatingArrow and FloatingPortal for custom anchored panels.
-- Add: Enable vertical scroll shadows with the ScrollArea shadows prop.
-- Add: Provide an optional Shiki highlighter with Markdown support.
-- Add: Give note alerts a grey default colour.
-- Add: Pass source to Preview for built-in tabs, copying, a palette picker and a colour mode switch.
-- Add: Provide popover and tooltip primitives with shared positioning and optional arrows.
+- Add: Build tooltips and popovers with shared Floating primitives and optional arrows.
 - Add: Dismiss popovers with Escape, an outside click or a close button.
-- Add: Compose accordions from root, item, header, trigger and content primitives.
-- Add: Support single and multiple selection, keyboard navigation and a grey panel variant.
-- Add: A native Accordion with plus and minus icons, descriptions and optional grouping.
-- Add: A light Tooltip option for dark surfaces.
-- Add: Show a copy button on standalone Source containers and report clipboard results in a tooltip.
-- Add: Anchor tooltip feedback to external controls and expose the copy button status.
-- Add: Expose vertical scroll directions on ScrollArea.
-- Add: Cover grouped accordions, light tooltips and standalone source controls in Storybook.
-- Update: Share Floating between Tooltip and Popover.
-- Update: Standardise Vue script blocks and document component helpers.
-- Update: Apply light and dark syntax colours within Source and Preview.
-- Update: Share the preview toolbar and its arrow dropdown across Storybook and documentation.
-- Update: Use 14px semibold dropdown links and a light brand tint for hover, keyboard focus and the current page.
+- Add: Offer a light Tooltip for dark surfaces and anchor feedback to external controls.
+- Add: Expose scroll directions and optional full-width shadows on ScrollArea.
+- Add: Pass source to Preview to enable tabs, copying, a theme dropdown and a colour mode switch.
+- Add: Show a copy button on standalone Source blocks and expose its clipboard status.
+- Add: Provide an optional Shiki highlighter with Markdown support.
+- Add: Demonstrate accordions, light tooltips, popover dismissal and source controls in Storybook.
+- Update: Use grey for note alerts by default.
 - Update: Give popovers a borderless panel, a softer shadow and a larger arrow.
-- Update: Animate accordion height on open and close and respect reduced motion.
-- Update: Rotate only the accordion icon and switch between plus and minus halfway through the turn.
-- Update: Fade header colours on hover and focus. Rotate chevrons by 180 degrees when menus open or close (280 ms).
-- Update: Show clipboard and clipboard-check icons with a tooltip on copy buttons.
-- Update: Mark the active tab with a green underline.
-- Update: Align standalone source headers and spacing with tabbed examples.
-- Fix: Let the colour toggle finish rotating before Storybook switches themes.
-- Fix: Extend scroll shadows across the full width of the scroll area.
-- Fix: Replace the inactive Outside button with dismissal instructions in the compact popover story.
-- Fix: Align the active tab indicator with the bottom divider.
-- Fix: Match the standalone ColorToggle to the selected scheme and sync its Storybook preview.
-- Fix: Keep the active underline off the Preview and Source icons.
-- Fix: Keep tooltip text readable when dark mode is active.
-- Fix: Scale the logo with the triangle width and keep the .md suffix inside near the tip.
-- Fix: Keep mobile dropdown links clear of adjacent navigation items.
-- Fix: Keep mobile header controls below the logo and truncate long project names.
-- Remove: Trailing borders from accordion groups and standalone items.
-- Remove: Excess vertical padding from standalone code blocks.
+- Update: Match standalone Source headers and spacing to tabbed examples.
+- Update: Apply light and dark syntax colours in Source and Preview.
+- Update: Show clipboard and clipboard-check icons with tooltip feedback on copy buttons.
+- Update: Place the active tab underline over the bottom divider and use the theme accent colour.
+- Update: Fade header colours on hover and focus. Rotate menu chevrons by 180 degrees on toggle over 280 ms.
+- Update: Use 14px semibold dropdown links and tint hovered, focused and current items.
+- Update: Standardise Vue script blocks and document component helpers.
+- Fix: Match ColorToggle to the selected colour scheme and let its rotation finish in Storybook.
+- Fix: Keep the active tab underline off the Preview and Source icons.
+- Fix: Keep tooltip text readable in dark mode.
+- Fix: Scale the logo and keep the .md suffix inside the triangle near its tip.
+- Fix: Keep mobile controls below the logo, truncate long project names and prevent dropdown links from overlapping.
+- Remove: Drop trailing accordion borders and keep dividers between items only.
 
 ## Version 0.1.2 (Alpha)
 - Add: New `<Alert />` component & stylings.
