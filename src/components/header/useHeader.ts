@@ -39,7 +39,9 @@ export function createHeaderState(): HeaderState {
         mobileOpen.value = false;
     }
 
-    /** Toggle the mobile panel and dismiss any open dropdown. */
+    /**
+     * Toggle the mobile panel and dismiss any open dropdown.
+     */
     function toggleMobile() {
         active.value = null;
         mobileOpen.value = !mobileOpen.value;

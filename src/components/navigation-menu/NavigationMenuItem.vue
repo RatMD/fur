@@ -30,7 +30,9 @@ const props = withDefaults(defineProps<NavigationMenuItemProps>(), { layout: 'dr
 const { active, megaId } = useHeader();
 const id = useId();
 const open = computed(() => active.value === id);
-/** Open this disclosure or collapse it when already open. */
+/**
+ * Open this disclosure or collapse it when already open.
+ */
 function toggle() {
     megaId.value = props.layout === 'mega' ? id : null;
     active.value = open.value ? null : id;

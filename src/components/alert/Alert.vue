@@ -2,7 +2,11 @@
     <div
         role="note"
         :data-variant="variant"
-        :style="color(variant)"
+        :style="
+            variant === 'note' && !customNote
+                ? { '--fur-fill': 'var(--foreground-muted)' }
+                : color(variant)
+        "
         :class="
             cn(
                 'rat-alert box-border min-w-0 rounded-none border-0 border-s-4 border-solid px-5 py-4',
@@ -45,10 +49,12 @@ export type AlertSlots = {
 
 <script lang="ts" setup>
 import { useColor } from '../../colors';
+import { useFur } from '../../fur';
 import { cn } from '../../support/classNames';
 
 withDefaults(defineProps<AlertProps>(), { variant: 'info' });
 defineSlots<AlertSlots>();
 
+const customNote = useFur().colors?.note;
 const color = useColor();
 </script>

@@ -9,7 +9,7 @@ const meta = {
     component: Alert,
     args: { title: 'Sandbox access', variant: 'info' },
     argTypes: {
-        variant: { options: variants, control: 'select' },
+        variant: { options: [...variants, 'note'], control: 'select' },
         icon: { control: false },
     },
     render: (args) => ({
@@ -23,6 +23,8 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+export const Note: Story = { args: { title: 'Note', variant: 'note' } };
 
 export const Default: Story = {
     play: async ({ canvas }) => {

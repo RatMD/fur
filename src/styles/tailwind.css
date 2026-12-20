@@ -1,6 +1,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import './tokens.css';
 @import 'tailwindcss/utilities.css' source(none);
+@import './preview.css';
 @source '../components';
 @source '../colors.ts';
 @custom-variant dark (&:where(.dark, .dark *));
@@ -12,6 +13,44 @@
     to {
         background-position: 0 calc(100% - 0.04em);
     }
+}
+.rat-floating .tip-arrow {
+    position: absolute;
+    fill: var(--fur-arrow-fill, var(--surface));
+    pointer-events: none;
+}
+.rat-popover {
+    --fur-popover-surface: var(--surface);
+    --fur-arrow-fill: var(--fur-popover-surface);
+    /* A single silhouette keeps the arrow and panel joined. */
+    filter: drop-shadow(0 2px 5px rgb(16 28 26 / 12%)) drop-shadow(0 12px 22px rgb(16 28 26 / 16%));
+}
+.dark .rat-popover {
+    --fur-popover-surface: color-mix(in srgb, var(--surface-muted), white 6%);
+    filter: drop-shadow(0 3px 6px rgb(0 0 0 / 32%)) drop-shadow(0 14px 24px rgb(0 0 0 / 42%));
+}
+.rat-popover .tip-arrow {
+    width: 24px;
+    height: 12px;
+}
+.rat-floating {
+    --offset: 0 5px;
+}
+.rat-tooltip {
+    --fur-arrow-fill: #101214;
+}
+.dark .rat-tooltip,
+.rat-tooltip[data-light='true'] {
+    --fur-arrow-fill: white;
+}
+.rat-floating[data-side='bottom'] {
+    --offset: 0 -5px;
+}
+.rat-floating[data-side='left'] {
+    --offset: 5px 0;
+}
+.rat-floating[data-side='right'] {
+    --offset: -5px 0;
 }
 @keyframes fur-tip-in {
     from {
@@ -32,4 +71,190 @@
         opacity: 0;
         translate: var(--offset);
     }
+}
+
+:is(details.rat-accordion, .rat-accordion-root)[data-variant='plain'] {
+    --rat-accordion-bg: transparent;
+    --rat-accordion-inset: 0px;
+}
+:is(details.rat-accordion, .rat-accordion-root)[data-variant='panel'] {
+    --rat-accordion-bg: var(--surface-muted);
+    --rat-accordion-inset: 1rem;
+}
+details.rat-accordion,
+.rat-accordion-item {
+    color: var(--foreground);
+    background-color: var(--rat-accordion-bg, transparent);
+    border-radius: 0;
+    padding-inline: var(--rat-accordion-inset, 0px);
+}
+details.rat-accordion + details.rat-accordion,
+.rat-accordion-item + .rat-accordion-item {
+    border-top: 1px solid var(--border);
+}
+/* The inner track follows the natural height, including wrapped or changing content. */
+.rat-accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+}
+.rat-accordion-content > div {
+    min-height: 0;
+    overflow: hidden;
+}
+.rat-accordion-content[data-state='open'] {
+    visibility: visible;
+    grid-template-rows: 1fr;
+    padding-bottom: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .rat-accordion-content {
+        transition:
+            grid-template-rows 200ms ease,
+            padding-bottom 200ms ease,
+            visibility 200ms;
+    }
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+        details.rat-accordion {
+            transition: padding-bottom 200ms ease;
+        }
+        details.rat-accordion::details-content {
+            interpolate-size: allow-keywords;
+            height: 0;
+            overflow: clip;
+            transition:
+                height 200ms ease,
+                content-visibility 200ms allow-discrete;
+        }
+        details.rat-accordion[open]::details-content {
+            height: auto;
+        }
+    }
+}
+details.rat-accordion[open] {
+    padding-bottom: 1rem;
+}
+.rat-accordion-item > .rat-accordion-header {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    letter-spacing: inherit;
+}
+button.rat-accordion-trigger {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    text-align: start;
+    color: inherit;
+    font: inherit;
+}
+button.rat-accordion-trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+:is(details.rat-accordion > summary, button.rat-accordion-trigger) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+details.rat-accordion > summary::-webkit-details-marker {
+    display: none;
+}
+:is(details.rat-accordion > summary, button.rat-accordion-trigger):focus-visible {
+    outline: 2px solid var(--accent-readable);
+}
+:is(details.rat-accordion > summary, button.rat-accordion-trigger)::before {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(50% - 1rem);
+    width: 2rem;
+    height: 2rem;
+    transition: background-color 200ms;
+}
+:is(details.rat-accordion > summary, button.rat-accordion-trigger)::after {
+    position: relative;
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    background:
+        linear-gradient(currentColor 0 0) center / 14px 2px no-repeat,
+        linear-gradient(currentColor 0 0) center / 2px 14px no-repeat;
+    transition:
+        transform 200ms linear,
+        background-size 200ms steps(2, jump-none),
+        color 200ms;
+}
+:is(
+    details.rat-accordion[open] > summary,
+    button.rat-accordion-trigger[aria-expanded='true']
+)::after {
+    background-size:
+        14px 2px,
+        0 0;
+    transform: rotate(180deg);
+}
+:is(details.rat-accordion > summary, button.rat-accordion-trigger):is(
+        :hover,
+        :focus-visible
+    )::before {
+    background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+:is(details.rat-accordion > summary, button.rat-accordion-trigger):is(
+        :hover,
+        :focus-visible
+    )::after {
+    color: var(--accent-readable);
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(details.rat-accordion > summary, button.rat-accordion-trigger)::before,
+    :is(details.rat-accordion > summary, button.rat-accordion-trigger)::after {
+        transition: none;
+    }
+}
+
+.dark .rat-scroll-area[data-shadows] {
+    --scroll-shadow: rgb(0 0 0 / 55%);
+}
+.rat-scroll-area[data-shadows]::before,
+.rat-scroll-area[data-shadows]::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    height: 14px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(to bottom, var(--scroll-shadow, rgb(0 0 0 / 14%)), transparent);
+    @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 160ms;
+    }
+}
+.rat-scroll-area[data-shadows]::before {
+    top: 0;
+}
+.rat-scroll-area[data-shadows]::after {
+    bottom: 0;
+    transform: rotate(180deg);
+}
+.rat-scroll-area[data-shadows][data-scroll-up]::before,
+.rat-scroll-area[data-shadows][data-scroll-down]::after {
+    opacity: 1;
+}
+
+.rat-source-code .shiki .line span {
+    color: var(--shiki-light) !important;
+}
+.dark .rat-source-code:not([data-browser-scheme='light'] *) .shiki .line span,
+[data-browser-scheme='dark'] .rat-source-code .shiki .line span {
+    color: var(--shiki-dark) !important;
 }

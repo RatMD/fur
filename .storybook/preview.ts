@@ -56,8 +56,14 @@ let id = 0;
 setup((app) => {
     app.use(
         createFur({
+            /**
+             * Load the shared Fur highlighter on demand.
+             * @param source Raw snippet.
+             * @param language Syntax identifier.
+             * @returns The highlighted HTML.
+             */
             async sourceCode(source, language) {
-                const { highlightSource } = await import('./highlighter');
+                const { highlightSource } = await import('../src/components/highlighter');
                 return highlightSource(source, language);
             },
         }),

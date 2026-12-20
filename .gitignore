@@ -1,39 +1,100 @@
-# Dependencies
+# Dependencies & Packages
+composer.phar
 node_modules/
+vendor/
+*.tgz
+
+# Build Output & Generated Assets
 build/
 dist/
 storybook-static/
-.tmp/*
-tmp/*
+**/.vitepress/cache/
+**/.vitepress/dist/
+*.tsbuildinfo
+*.log
 
-# Secrets
-.sentry-build.env
-.sentry-build.env.*
-!.sentry-build.env.example
+# Environment & Secrets
+.DS_Store
 .env
 .env.*
 !.env.example
-deploy.sh
+.build.env
+.build.env.*
+!.build.env.example
+.sentry-build.env
+.sentry-build.env.*
+!.sentry-build.env.example
+auth.json
+selenium.php
+sftp-config.json
+.ftpconfig
+/storage/*.key
 
-# Editors specific
-/.agents/
-/.codex-staging/
+# IDEs & Editors
 .fleet
+.history
 .idea
+.nova
+.nove
 .vscode
+.zed
+nbproject/
+.phpactor.json
+.phpstorm.meta.php
 
-# Platform specific
-.DS_Store
+# Testing & Quality Assurance & Agents
+.agents/
+.claude
+.codex-staging/
+/.codex-*
+.qa/
+.phpunit.cache
+.phpunit.result.cache
+.vitest/
+coverage/
+playwright-report/
+test-results/
+
+# Databases & Local Storage
+*.db
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
-*.db
-*.tgz
-*.tsbuildinfo
 
-# Test output
-.qa/
-coverage/
-test-results/
-playwright-report/
-*.log
+# Temporary Files
+.vite/
+/.tmp/*
+/tmp/*
+!/tmp/.gitkeep
+!/tmp/nouns.json
+!/tmp/files/
+/tmp/files/*
+!/tmp/files/.gitkeep
+
+# Storage & Backups
+/storage/*
+!/storage/.gitkeep
+!/storage/backups/
+/storage/backups/*
+!/storage/backups/.gitkeep
+
+# Laravel & PHP
+/bootstrap/compiled.php
+/bootstrap/ssr/
+/database/database.sqlite
+/public/build/
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/resources/wayfinder/
+/storage/pail/
+Homestead.json
+Homestead.yaml
+
+# Project-specific
+/deploy.sh
+/modules/
+/vendor_drm/
+/public/assets/
+/vscode/
+/storage/*.json

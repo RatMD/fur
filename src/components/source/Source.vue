@@ -23,15 +23,21 @@
                     'no-numbers': !lineNumbers,
                 },
                 variant === 'container' && [
-                    'box-border [--browser-bg:var(--surface-muted)] py-5 border border-solid',
+                    'box-border [--browser-bg:var(--surface-muted)] border border-solid',
                     'border-[color:var(--border)]',
                 ],
                 !lineNumbers && '[&_.line::before]:hidden',
-                !lineNumbers && variant === 'container' && 'px-5',
+                !lineNumbers && variant === 'container' && '[&_pre]:pl-5',
                 flush && '[&_pre]:p-0',
                 $props.class,
             )
         ">
+        <div
+            v-if="variant === 'container'"
+            class="flex min-h-[42px] items-center justify-end gap-2 border-b border-solid border-[color:var(--border)] px-2 font-mono text-[11px] text-[color:var(--foreground-muted)]">
+            {{ language }}
+            <CopyButton :source="source" label="code" />
+        </div>
         <ScrollArea
             class="rat-source-viewport w-full min-w-0 max-h-[var(--source-max-height,_420px)] overscroll-contain"
             orientation="both"
@@ -62,6 +68,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useFur } from '../../fur';
 import { cn } from '../../support/classNames';
 import ScrollArea from '../scroll-area/ScrollArea.vue';
+import CopyButton from './CopyButton.vue';
 
 const props = withDefaults(defineProps<SourceProps>(), {
     language: 'typescript',

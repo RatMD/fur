@@ -9,7 +9,7 @@
                 'max-[1051px]:[&_.rat-project-menu::after]:hidden',
                 'max-[1051px]:[&_.rat-project-menu-scroll]:w-full',
                 'max-[1051px]:[&_.rat-project-menu-scroll]:max-h-none max-[1051px]:flex-col',
-                'max-[1051px]:items-stretch max-[1051px]:gap-0',
+                'max-[1051px]:items-stretch! max-[1051px]:gap-0',
                 $props.class,
             )
         "

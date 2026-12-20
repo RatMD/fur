@@ -7,7 +7,7 @@
         <div
             v-for="(column, index) in columns"
             :key="index"
-            class="rat-submenu-column not-first:border-l not-first:border-solid not-first:border-l-[#e1e6e2] [&_a]:py-2 [&_a]:px-4 [&_a]:text-[13px]">
+            class="rat-submenu-column not-first:border-l not-first:border-solid not-first:border-l-[#e1e6e2] [&_a]:py-2 [&_a]:px-4">
             <SubMenu
                 :items="column"
                 :label="`${label}: column ${index + 1}`"

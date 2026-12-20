@@ -73,7 +73,15 @@ and override them under `.dark` as needed. To replace the default palette, set
 
 `Source` displays plain text by default. You can place it inside `SourceTabs`, `SourceCard` or
 `Preview`. To enable highlighting, pass a `sourceCode(source, language)` callback to `createFur`.
-Storybook uses Shiki, but you can use any highlighter in your app.
+Use your own highlighter or install `shiki@^4.6.0` to use the optional Storybook highlighter.
+It supports Vue, TypeScript, JavaScript, HTML, shell scripts and Markdown.
+
+```ts
+import { createFur } from '@rat.md/fur'
+import { highlightSource } from '@rat.md/fur/highlighter'
+
+app.use(createFur({ sourceCode: highlightSource }))
+```
 
 Return trusted HTML with escaped source text, either directly or in a promise. Wrap each line
 in a `span.line` for line numbers. If the callback returns `null` or fails, `Source` falls back to

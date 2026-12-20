@@ -13,7 +13,7 @@
         :disabled="disabled"
         :class="
             cn(
-                'bg-transparent text-[color:var(--browser-muted,var(--foreground-muted))] p-3 -mb-px border-0 border-b-2 border-solid border-b-transparent font-sans font-semibold text-xs leading-[1.5] cursor-pointer hover:text-[color:var(--browser-accent,var(--accent-readable))] data-[state=active]:text-[color:var(--browser-accent,var(--accent-readable))] data-[state=active]:border-b-current disabled:opacity-50 disabled:cursor-not-allowed',
+                'bg-transparent text-[color:var(--browser-muted,var(--foreground-muted))] p-3 pb-3.5 -mb-px border-0 font-sans font-semibold text-xs leading-[1.5] cursor-pointer hover:text-[color:var(--browser-accent,var(--accent-readable))] data-[state=active]:text-[color:var(--browser-accent,var(--accent-readable))] data-[state=active]:shadow-[inset_0_-3px_var(--browser-accent,var(--accent-readable))] disabled:opacity-50 disabled:cursor-not-allowed',
                 $props.class,
             )
         ">

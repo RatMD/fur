@@ -25,6 +25,7 @@ export default defineConfig({
                 /^tailwind-merge$/,
                 /^class-variance-authority$/,
                 /^vue$/,
+                /^shiki\//,
                 /^@tabler\/icons-vue$/,
             ],
         },

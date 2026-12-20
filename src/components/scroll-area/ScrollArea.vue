@@ -9,8 +9,11 @@
                 $props.class,
             )
         "
+        :data-shadows="shadows || undefined"
         :data-dragging="dragging || undefined"
-        :data-scrolling="scrolling || undefined">
+        :data-scrolling="scrolling || undefined"
+        :data-scroll-up="metrics.top > 1 || undefined"
+        :data-scroll-down="metrics.scrollHeight - metrics.height - metrics.top > 1 || undefined">
         <div
             :id="id"
             ref="viewport"
@@ -106,6 +109,8 @@ export type ScrollAreaProps = {
     class?: HTMLAttributes['class'];
     label?: string;
     orientation?: 'vertical' | 'horizontal' | 'both';
+    /** Shade the edges while more content is available above or below. */
+    shadows?: boolean;
     viewportClass?: string;
     tabindex?: number;
 };

@@ -2,7 +2,15 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite';
 import { expect, within, waitFor } from 'storybook/test';
 
 import { Button } from '../button';
-import { Tooltip } from './index';
+import {
+    Tooltip,
+    TooltipProvider,
+    TooltipRoot,
+    TooltipTrigger,
+    TooltipContent,
+    TooltipArrow,
+    TooltipPortal,
+} from './index';
 
 const meta = {
     title: 'Components/Tooltip',
@@ -117,6 +125,41 @@ export const ViewportEdge: Story = {
             trigger.getBoundingClientRect().bottom,
         );
         trigger.blur();
+        await waitFor(() => expect(body.queryByRole('tooltip')).toBeNull());
+    },
+};
+
+export const DarkSurface: Story = {
+    args: { light: true },
+    render: (args) => ({
+        components: { Tooltip, Button },
+        setup: () => ({ args }),
+        template:
+            '<div class="bg-rat-ink p-16"><Tooltip v-bind="args"><Button>Copy</Button></Tooltip></div>',
+    }),
+};
+
+export const Primitives: StoryObj = {
+    render: () => ({
+        components: {
+            Button,
+            TooltipProvider,
+            TooltipRoot,
+            TooltipTrigger,
+            TooltipContent,
+            TooltipArrow,
+            TooltipPortal,
+        },
+        template:
+            '<TooltipProvider :delay-duration="50"><TooltipRoot><TooltipTrigger as-child><Button>Release status</Button></TooltipTrigger><TooltipPortal><TooltipContent>Preview<TooltipArrow /></TooltipContent></TooltipPortal></TooltipRoot></TooltipProvider>',
+    }),
+    play: async ({ canvas, canvasElement, userEvent }) => {
+        const trigger = canvas.getByRole('button');
+        const body = within(canvasElement.ownerDocument.body);
+        await userEvent.hover(trigger);
+        const tip = await body.findByRole('tooltip');
+        await expect(trigger).toHaveAttribute('aria-describedby', tip.id);
+        await userEvent.keyboard('{Escape}');
         await waitFor(() => expect(body.queryByRole('tooltip')).toBeNull());
     },
 };

@@ -9,12 +9,13 @@ const highlighter = createHighlighterCore({
         import('shiki/langs/shellscript.mjs'),
         import('shiki/langs/vue.mjs'),
         import('shiki/langs/html.mjs'),
+        import('shiki/langs/markdown.mjs'),
     ],
     engine: createJavaScriptRegexEngine(),
 });
 
 /**
- * Highlight a Storybook code sample for both themes.
+ * Highlight a source sample for both themes.
  * @param source
  * @param language
  * @returns A promise containing the highlighted HTML.

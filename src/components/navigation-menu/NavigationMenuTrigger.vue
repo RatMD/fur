@@ -8,7 +8,7 @@
         @click="toggle"
         @keydown.down.prevent="focusFirst">
         <slot />
-        <IconChevronDown :size="14" aria-hidden="true" />
+        <IconChevronDown class="rat-nav-chevron" :size="14" aria-hidden="true" />
     </button>
 </template>
 

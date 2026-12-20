@@ -5,12 +5,12 @@
         type="button"
         :class="
             cn(
-                'rat-project-trigger relative flex items-center gap-3.5 min-h-12 py-2 px-2.5 text-inherit',
+                'rat-project-trigger min-w-0 relative flex items-center gap-3.5 min-h-12 py-2 px-2.5 text-inherit',
                 'bg-transparent border-0 text-[26px] font-extrabold tracking-[-0.04em] cursor-pointer',
+                'transition-[color] duration-280 motion-reduce:transition-none',
+                '[&:is(:hover,:focus-visible,[aria-expanded=true])]:text-[color:var(--header-accent,var(--color-primary))]',
                 '[&[aria-expanded=true]_.rat-project-chevron]:rotate-180',
-                '[&:hover_.rat-project-name]:text-[color:var(--header-accent)]',
-                '[&[aria-expanded=true]_.rat-project-name]:text-[color:var(--header-accent)]',
-                'max-[768px]:text-[20px] max-[768px]:px-0 max-[768px]:gap-2',
+                'max-[1220px]:text-[20px] max-[1220px]:gap-2 max-[900px]:text-[17px] max-[768px]:px-0 max-[768px]:gap-2',
                 $props.class,
             )
         "
@@ -23,9 +23,11 @@
             aria-hidden="true">
             {{ mark }}
         </span>
-        <span class="rat-project-name">{{ label }}</span>
+        <span class="rat-project-name truncate">
+            {{ label }}
+        </span>
         <IconChevronDown
-            class="rat-project-chevron transition-[transform] duration-220 motion-reduce:transition-none"
+            class="rat-project-chevron shrink-0 transition-[rotate] duration-280 motion-reduce:transition-none"
             :size="14"
             aria-hidden="true" />
     </button>

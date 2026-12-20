@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
 
+import { expect, waitFor } from 'storybook/test';
 import ScrollArea from './ScrollArea.vue';
 
 const meta = {
@@ -45,3 +46,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Shadows: Story = {
+    args: { shadows: true },
+    play: async ({ canvasElement }) => {
+        const area = canvasElement.querySelector<HTMLElement>('.rat-scroll-area')!;
+        const viewport = area.firstElementChild as HTMLElement;
+        await expect(area).toHaveAttribute('data-shadows');
+        for (const edge of ['::before', '::after']) {
+            const shadow = getComputedStyle(area, edge);
+            await expect(shadow.left).toBe('0px');
+            await expect(shadow.right).toBe('0px');
+        }
+        await waitFor(() => expect(area).toHaveAttribute('data-scroll-down'));
+        await expect(area).not.toHaveAttribute('data-scroll-up');
+        viewport.scrollTop = viewport.scrollHeight;
+        await waitFor(() => expect(area).toHaveAttribute('data-scroll-up'));
+        await expect(area).not.toHaveAttribute('data-scroll-down');
+        viewport.scrollTop = 0;
+    },
+};

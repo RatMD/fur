@@ -1,7 +1,7 @@
 <template>
     <Transition
-        enter-active-class="motion-safe:transition duration-200"
-        leave-active-class="motion-safe:transition duration-200"
+        enter-active-class="motion-safe:transition duration-280"
+        leave-active-class="motion-safe:transition duration-280"
         enter-from-class="opacity-0 -translate-y-[9px]"
         leave-to-class="opacity-0 -translate-y-[9px]">
         <div
@@ -16,9 +16,10 @@
                               'rat-header-dropdown absolute top-[calc(100%_+_6px)] left-0 z-5 w-[220px]',
                               'max-w-[calc(100vw_-_32px)] shadow-[7px_7px_#0003] before:absolute before:-top-2',
                               'before:left-6.5 before:w-4 before:h-4 before:rotate-45 before:bg-white',
-                              'before:transition-[background-color] before:duration-180',
+                              'before:transition-[background-color] before:duration-280',
+                              '[&:has(>a:first-child:is(:hover,:focus-visible,[aria-current=page]))::before]:bg-[color:var(--header-hover-surface,color-mix(in_srgb,var(--primary-on-light)_9%,white))]',
                               '[&:has(.rat-submenu_>_a:first-child:is(:hover,:focus-visible,[aria-current=page]))::before]:bg-[color:var(--header-hover-surface)]',
-                              '[&_nav]:relative max-[1051px]:static max-[1051px]:w-full max-[1051px]:max-w-none',
+                              '[&_nav]:relative max-[1051px]:static! max-[1051px]:w-full max-[1051px]:max-w-none',
                               'max-[1051px]:shadow-none max-[1051px]:mb-3 max-[1051px]:before:hidden',
                               'motion-reduce:before:transition-none',
                               { 'is-columns': layout === 'columns' },

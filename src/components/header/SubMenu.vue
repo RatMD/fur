@@ -10,14 +10,12 @@
             :aria-current="item.current ? 'page' : undefined"
             :class="
                 cn(
-                    'block py-3.5 px-5.5 bg-white text-inherit no-underline text-[14px] font-semibold',
-                    'leading-[20px] transition-[background-color,color] duration-180',
-                    '[&:is(:hover,:focus-visible,[aria-current=page])]:bg-[color:var(--header-hover-surface)]',
-                    '[&:is(:hover,:focus-visible,[aria-current=page])]:text-[color:var(--header-light-accent)]',
-                    '[&_>_span]:block [&_>_span]:transition-[transform] [&_>_span]:duration-180 [&_>_small]:block',
-                    '[&_>_small]:transition-[transform] [&_>_small]:duration-180',
+                    'block py-3.5 px-5.5',
+                    dropdownLinkClasses,
+                    '[&_>_span]:block [&_>_span]:transition-[transform] [&_>_span]:duration-280 [&_>_small]:block',
+                    '[&_>_small]:transition-[transform] [&_>_small]:duration-280',
                     '[&:is(:hover,:focus-visible)_>_:is(span,small)]:[transform:translateX(4px)]',
-                    'motion-reduce:transition-none motion-reduce:[&_>_span]:transition-none',
+                    'motion-reduce:[&_>_span]:transition-none',
                     'motion-reduce:[&_>_small]:transition-none',
                     { 'is-muted': item.muted },
                     item.muted && 'bg-[#e9eeeb]',
@@ -43,6 +41,7 @@ export type SubMenuEmits = { select: [] };
 
 <script lang="ts" setup>
 import { cn } from '../../support/classNames';
+import { dropdownLinkClasses } from '../navigation-menu/context';
 
 defineProps<SubMenuProps>();
 const emit = defineEmits<SubMenuEmits>();

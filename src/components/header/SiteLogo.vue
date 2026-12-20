@@ -29,10 +29,10 @@
         <a
             :href="href"
             :aria-label="label"
-            class="rat-brand absolute z-[5] left-[calc(var(--rat-logo-width,360px)_*_0.56_+_18px)] top-[15px] block w-[108px] h-[88px] [&_img]:block [&_img]:w-full [&_img]:h-full max-[1600px]:top-[10px] max-[1600px]:left-[calc(var(--rat-logo-width,360px)_*_0.5_+_16px)] max-[1600px]:w-[92px] max-[1600px]:h-[75px] max-[1151px]:left-[164px] max-[1151px]:w-[84px] max-[1151px]:h-[69px] max-[1051px]:left-[169px] max-[1051px]:top-[8px] max-[1051px]:w-[80px] max-[1051px]:h-[65px] max-[768px]:top-[9px] max-[768px]:left-[calc(50%_-_33px)] max-[768px]:w-[66px] max-[768px]:h-[54px]">
+            class="rat-brand absolute z-[5] left-[calc(var(--rat-logo-width,360px)_*_0.75)] -translate-x-[86%] top-[clamp(8px,calc(var(--rat-logo-width,360px)_*_0.025),15px)] block @container w-[min(calc(var(--rat-logo-width,360px)_*_0.26),calc(72px_+_var(--rat-logo-width,360px)_*_0.06),108px)] aspect-[108/88] [&_img]:block [&_img]:w-full [&_img]:h-full max-[768px]:top-[9px] max-[768px]:left-[calc(var(--rat-logo-width,360px)_*_0.56)] max-[768px]:w-[min(21%,66px)]">
             <img :src="src" alt="" />
             <span
-                class="rat-brand-suffix absolute left-[calc(88%_+_10px)] top-[calc(88%_+_8px)] text-[#080b08] font-[750] text-[19px] font-mono leading-none tracking-[-1px] -translate-y-1/2 -rotate-35 origin-left max-[1600px]:text-[17px] max-[1051px]:text-base max-[768px]:text-sm"
+                class="rat-brand-suffix absolute left-[98%] top-[97%] text-[#080b08] font-[750] text-[length:min(19px,19cqw)] font-mono leading-none tracking-[-0.05em] -translate-y-1/2 -rotate-35 origin-left"
                 aria-hidden="true">
                 {{ suffix }}
             </span>

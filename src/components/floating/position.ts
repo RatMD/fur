@@ -1,6 +1,4 @@
-import type { TooltipProps } from './Tooltip.vue';
-
-type Side = NonNullable<TooltipProps['side']>;
+export type Side = 'top' | 'bottom' | 'left' | 'right';
 const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' } as const;
 const rotation = { top: 0, bottom: 180, left: -90, right: 90 };
 
@@ -20,12 +18,21 @@ function clamp(value: number, min: number, max: number) {
  * @param target Trigger bounds in viewport coordinates.
  * @param panel
  * @param preferred
- * @param arrow
+ * @param arrow Optional arrow used to measure the gap.
+ * @param offset Explicit distance from the anchor in pixels.
  * @returns Fixed panel coordinates and arrow placement.
  */
-export function placeTooltip(target: DOMRect, panel: HTMLElement, preferred: Side, arrow: boolean) {
+export function placePanel(
+    target: DOMRect,
+    panel: HTMLElement,
+    preferred: Side,
+    arrow: SVGSVGElement | null,
+    offset?: number,
+) {
     const padding = 8;
-    const gap = arrow ? 12 : 6;
+    const halfWidth = (arrow?.clientWidth ?? 0) / 2;
+    const halfHeight = (arrow?.clientHeight ?? 0) / 2;
+    const gap = offset ?? halfHeight * 2 + 6;
     const width = panel.offsetWidth;
     const height = panel.offsetHeight;
     const viewport = document.documentElement;
@@ -56,14 +63,22 @@ export function placeTooltip(target: DOMRect, panel: HTMLElement, preferred: Sid
         padding,
         viewport.clientHeight - height - padding,
     );
-    const arrowX = vertical ? clamp(x - left, 6, width - 6) : side === 'left' ? width + 3 : -3;
-    const arrowY = !vertical ? clamp(y - top, 6, height - 6) : side === 'top' ? height + 3 : -3;
+    const arrowX = vertical
+        ? clamp(x - left, halfWidth, width - halfWidth)
+        : side === 'left'
+          ? width + halfHeight
+          : -halfHeight;
+    const arrowY = !vertical
+        ? clamp(y - top, halfWidth, height - halfWidth)
+        : side === 'top'
+          ? height + halfHeight
+          : -halfHeight;
     return {
         side,
         position: { left: left + 'px', top: top + 'px' },
         arrowStyle: {
-            left: arrowX - 6 + 'px',
-            top: arrowY - 3 + 'px',
+            left: arrowX - halfWidth + 'px',
+            top: arrowY - halfHeight + 'px',
             transform: 'rotate(' + rotation[side] + 'deg)',
         },
     };

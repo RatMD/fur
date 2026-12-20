@@ -43,6 +43,9 @@ export const Plain: Story = {
 };
 
 export const Container: Story = {
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole('button', { name: 'Copy code' })).toBeVisible();
+    },
     args: {
         variant: 'container',
         source: "import { Button } from '@rat.md/fur';\nimport '@rat.md/fur/styles.css';",

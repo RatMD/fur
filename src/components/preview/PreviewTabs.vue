@@ -11,7 +11,7 @@
                 :data-tab="tab.value"
                 :aria-label="tab.label"
                 :title="tab.label"
-                class="rat-browser-icon-button grid size-7 shrink-0 place-items-center rounded-md border border-solid border-transparent bg-transparent p-0 text-[color:var(--browser-muted)] cursor-pointer hover:border-[color:var(--browser-border)] hover:bg-[color:var(--browser-bg)] hover:text-[color:var(--browser-accent)] data-[state=active]:border-[color:var(--browser-border)] data-[state=active]:bg-[color:var(--browser-bg)] data-[state=active]:text-[color:var(--browser-accent)]">
+                class="rat-browser-icon-button grid size-7 shrink-0 place-items-center rounded-md border border-solid border-transparent bg-transparent p-0 text-[color:var(--browser-muted)] cursor-pointer hover:border-[color:var(--browser-border)] hover:bg-[color:var(--browser-bg)] hover:text-[color:var(--browser-accent)] data-[state=active]:shadow-none data-[state=active]:border-[color:var(--browser-border)] data-[state=active]:bg-[color:var(--browser-bg)] data-[state=active]:text-[color:var(--browser-accent)]">
                 <component :is="tab.icon" :size="16" aria-hidden="true" />
             </TabsTrigger>
         </slot>

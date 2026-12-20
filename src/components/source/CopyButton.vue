@@ -1,16 +1,29 @@
 <template>
-    <Button
-        :class="cn($props.class)"
-        variant="ghost"
-        size="sm"
-        icon-only
-        :aria-label="'Copy ' + label"
-        @click="copy">
-        <component
-            :is="status === 'copied' ? IconCheck : status === 'failed' ? IconAlertCircle : IconCopy"
-            :size="17"
-            aria-hidden="true" />
-    </Button>
+    <Tooltip
+        :text="'Copy ' + label"
+        :feedback="
+            status === 'copied' ? 'Code copied' : status === 'failed' ? 'Copy failed' : undefined
+        ">
+        <Button
+            :class="cn($props.class)"
+            :data-copy-status="status"
+            variant="ghost"
+            size="sm"
+            icon-only
+            :aria-label="'Copy ' + label"
+            @click="copy">
+            <component
+                :is="
+                    status === 'copied'
+                        ? IconClipboardCheck
+                        : status === 'failed'
+                          ? IconAlertCircle
+                          : IconClipboard
+                "
+                :size="17"
+                aria-hidden="true" />
+        </Button>
+    </Tooltip>
     <span class="sr-only" role="status">
         {{
             status === 'copied'
@@ -29,10 +42,11 @@ export type CopyButtonProps = { class?: HTMLAttributes['class']; source: string;
 </script>
 
 <script lang="ts" setup>
-import { IconCheck, IconCopy, IconAlertCircle } from '@tabler/icons-vue';
+import { IconClipboardCheck, IconClipboard, IconAlertCircle } from '@tabler/icons-vue';
 import { ref, watch, onBeforeUnmount } from 'vue';
 import { cn } from '../../support/classNames';
 import Button from '../button/Button.vue';
+import Tooltip from '../tooltip/Tooltip.vue';
 
 const props = defineProps<CopyButtonProps>();
 const status = ref<'idle' | 'copied' | 'failed'>('idle');

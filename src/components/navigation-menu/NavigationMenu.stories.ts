@@ -63,7 +63,9 @@ export const Dropdown: Story = {
         const trigger = canvas.getByRole('button', { name: 'Guides' });
         trigger.focus();
         await userEvent.keyboard('{ArrowDown}');
-        await expect(await canvas.findByText('Install')).toHaveFocus();
+        const link = await canvas.findByText('Install');
+        await expect(link).toHaveFocus();
+        await expect(link).toHaveStyle({ fontSize: '14px', fontWeight: '600' });
         await userEvent.keyboard('{Escape}');
         await expect(trigger).toHaveFocus();
         await expect(trigger).toHaveAttribute('aria-expanded', 'false');

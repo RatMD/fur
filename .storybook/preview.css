@@ -28,11 +28,3 @@ body,
     background: var(--surface) !important;
     color: var(--foreground);
 }
-
-.rat-source-code .shiki .line span {
-    color: var(--shiki-light) !important;
-}
-.dark .rat-source-code:not([data-browser-scheme='light'] *) .shiki .line span,
-[data-browser-scheme='dark'] .rat-source-code .shiki .line span {
-    color: var(--shiki-dark) !important;
-}

@@ -64,6 +64,10 @@ addons.register('fur/canonical', (api) => {
 });
 
 addons.register('fur/theme', (api) => {
+    /**
+     * Apply the current Storybook theme to the manager.
+     * @param event Updated Storybook globals.
+     */
     const sync = ({ globals }: { globals: Record<string, string> }) =>
         api.setOptions(options(globals.theme === 'dark'));
     api.on(SET_GLOBALS, sync);

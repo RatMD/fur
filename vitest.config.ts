@@ -6,7 +6,11 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
     optimizeDeps: {
-        include: ['storybook/internal/core-events', 'storybook/theming'],
+        include: [
+            'storybook/internal/core-events',
+            'storybook/theming',
+            'shiki/langs/markdown.mjs',
+        ],
     },
     plugins: [vue(), tailwind()],
     test: {

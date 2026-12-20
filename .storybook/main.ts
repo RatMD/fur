@@ -25,6 +25,11 @@ export default {
         const policy = mirror || configType !== 'PRODUCTION' ? 'noindex' : 'index';
         return `${head ?? ''}<meta name="robots" content="${policy}, follow" />`;
     },
+    /**
+     * Disable library output for the Storybook application.
+     * @param config Vite configuration supplied by Storybook.
+     * @returns The application build configuration.
+     */
     async viteFinal(config) {
         config.build = { ...config.build, lib: undefined, rolldownOptions: {} };
         return config;
